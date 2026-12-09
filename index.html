@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#182d2d" />
+  <title>Crosswalk Stalls — Market Hall</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Crosswalk Stalls home"><span class="brand-mark">✳</span><span><b>CROSSWALK</b><small>STALLS · MARKET HALL</small></span></a>
+      <div class="shift-label"><span class="live-dot"></span> SATURDAY LUNCH RUSH <span class="date-chip">SHIFT 01</span></div>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">♫ <span>Sound on</span></button>
+    </header>
+
+    <section class="dashboard">
+      <div class="game-column">
+        <div class="stats-row">
+          <div class="stat-card"><span class="stat-icon cash-icon">$</span><div><small>TAKINGS</small><strong id="cash">$0.00 <em>CAD</em></strong></div></div>
+          <div class="stat-card"><span class="stat-icon clock-icon">◷</span><div><small>SHIFT ENDS IN</small><strong id="timer">02:00</strong></div></div>
+          <div class="stat-card reputation"><span class="stat-icon star-icon">✦</span><div><small>REPUTATION</small><strong><span id="rep">100</span><em>/ 100</em></strong></div><div class="rep-track"><i id="repBar"></i></div></div>
+        </div>
+
+        <div class="hall-frame">
+          <div class="hall-topline"><div><span class="tiny-kicker">YOUR MARKET</span><h1>Lunch is in full swing<span class="title-dot">.</span></h1></div><div class="hall-live"><span></span><b id="guestCount">0</b> guests inside</div></div>
+          <div class="canvas-wrap"><canvas id="market" width="960" height="520" aria-label="Isometric market hall. Click customers to serve their order, or click a stall to restock."></canvas><div class="canvas-hint"><span>↖</span> Click an order card to serve · click a stall to restock</div></div>
+          <div class="stall-strip" id="stallStrip"></div>
+        </div>
+        <div class="bottom-note"><span>✦</span> Keep the line moving. Happy customers leave happy tips.</div>
+      </div>
+
+      <aside class="order-panel">
+        <div class="panel-heading"><div><span class="tiny-kicker">THE QUEUE</span><h2>Orders <span id="orderCount" class="count-badge">0</span></h2></div><span class="queue-status"><i></i> OPEN</span></div>
+        <p class="panel-intro">Tap <b>Serve order</b> when it's ready. Don't keep them waiting!</p>
+        <div id="orders" class="orders-list"><div class="empty-state"><div class="empty-bowl">⌁</div><b>Fresh faces incoming</b><span>Your first guests are on their way.</span></div></div>
+        <div class="panel-footer"><div class="tip-icon">i</div><span><b>Market tip</b> — low stock? Tap a stall to restock for $8.</span></div>
+      </aside>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <section class="overlay" id="introOverlay">
+      <div class="modal-card intro-card"><div class="modal-spark">✳</div><span class="tiny-kicker">YOUR FIRST SHIFT</span><h2>A little market magic.</h2><p>Four stalls, one busy aisle, and a lunch crowd to feed. Keep everyone happy and make this hall the talk of the block.</p><div class="howto"><div><span>01</span><b>Watch the queue</b><small>Guests order from a stall and have limited patience.</small></div><div><span>02</span><b>Tap to serve</b><small>Hit the matching order button before the timer runs out.</small></div><div><span>03</span><b>Keep shelves full</b><small>Tap a stall when stock gets low. Restocks cost $8.</small></div></div><button class="primary-button" id="startButton">OPEN THE MARKET <span>→</span></button><div class="modal-foot">A 2-minute shift · Made with care in the neighbourhood</div></div>
+    </section>
+    <section class="overlay hidden" id="endOverlay"><div class="modal-card end-card"><div class="end-stamp">✦</div><span class="tiny-kicker">SHIFT COMPLETE</span><h2 id="endTitle">What a rush!</h2><p id="endMessage">The neighbourhood showed up.</p><div class="summary-grid"><div><small>TAKINGS</small><b id="endCash">$0.00</b></div><div><small>ORDERS SERVED</small><b id="endServed">0</b></div><div><small>REPUTATION</small><b id="endRep">100 / 100</b></div></div><div class="review-quote" id="reviewQuote">“I'll be back for lunch tomorrow.”</div><button class="primary-button" id="restartButton">RUN IT BACK <span>↻</span></button><div class="modal-foot">Your little corner of the city is just getting started.</div></div></section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
